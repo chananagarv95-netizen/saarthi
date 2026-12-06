@@ -1,6 +1,40 @@
-# SAARTHI — AI Citizen Companion for India
+<div align="center">
 
-Get any Indian government service done, step by step, in your own language. Ask in text or voice, check documents, find schemes you qualify for, and track deadlines.
+<img src="docs/hero.svg" alt="SAARTHI: ask in your own language and get verified step-by-step help for any Indian government service" width="100%">
+
+[![Open the app](https://img.shields.io/badge/▶_Open_the_app-saarthi--rouge.vercel.app-ff9933?style=for-the-badge)](https://saarthi-rouge.vercel.app)
+![React](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Three.js](https://img.shields.io/badge/Three.js-WebGL_globe-000?style=flat-square&logo=threedotjs)
+![Node](https://img.shields.io/badge/Node-Express-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+
+<img src="docs/globe.gif" alt="The live landing page: a WebGL dot-matrix globe with India in the tricolour (real capture, sped up)" width="640">
+
+<sub>Real capture of the live landing page, sped up.</sub>
+
+</div>
+
+**Get any Indian government service done, step by step, in your own language.** Ask in text or voice, check documents, find schemes you qualify for, and track deadlines.
+
+## How an answer is built
+
+```mermaid
+flowchart LR
+  Q(["🗣️ Question<br/>text or voice, any of 13 languages"]) --> C{{"🧭 Classifier<br/>(works offline)"}}
+  C --> K[("📚 Verified catalog<br/>24 services · portals · helplines")]
+  C --> L["🤖 LLM with failover<br/>Groq · NVIDIA · OpenRouter · Gemini · OpenAI · Ollama"]
+  K --> A["✅ Answer: steps + verified link"]
+  L --> A
+  A --> R(["🔊 Read aloud · follow-ups"])
+  classDef a fill:#fff4e5,stroke:#e08a00,stroke-width:2px,color:#5c3500
+  classDef b fill:#eefbf3,stroke:#1f9d55,stroke-width:2px,color:#0a3d1f
+  classDef c fill:#f3ecff,stroke:#7c4dff,stroke-width:2px,color:#2c1a66
+  class Q,R a
+  class C,K b
+  class L,A c
+```
+
+URLs and helplines come only from the curated catalog, so the model cannot invent a link. With no API key the app still answers from the catalog.
 
 ## Features
 
