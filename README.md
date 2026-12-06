@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/hero.svg" alt="SAARTHI: ask in your own language and get verified step-by-step help for any Indian government service" width="100%">
+<img src="docs/hero.svg" alt="SAARTHI: a rotating rangoli behind a chat where the question I lost my PAN card cycles through English, Hindi, Tamil and Bengali and gets three verified steps" width="100%">
 
 [![Open the app](https://img.shields.io/badge/▶_Open_the_app-saarthi--rouge.vercel.app-ff9933?style=for-the-badge)](https://saarthi-rouge.vercel.app)
 ![React](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
@@ -8,15 +8,13 @@
 ![Node](https://img.shields.io/badge/Node-Express-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
 
-<img src="docs/globe.gif" alt="The live landing page: a WebGL dot-matrix globe with India in the tricolour (real capture, sped up)" width="640">
-
-<sub>Real capture of the live landing page, sped up.</sub>
-
 </div>
 
-**Get any Indian government service done, step by step, in your own language.** Ask in text or voice, check documents, find schemes you qualify for, and track deadlines.
+<h3 align="center">🪔 Get any Indian government service done, step by step, in your own language.</h3>
 
-## How an answer is built
+<p align="center">Ask in text or voice, check documents, find schemes you qualify for, and track deadlines.<br><sub>Independent project, not affiliated with the Government of India.</sub></p>
+
+## 🌼 How an answer is built
 
 ```mermaid
 flowchart LR
@@ -26,9 +24,10 @@ flowchart LR
   K --> A["✅ Answer: steps + verified link"]
   L --> A
   A --> R(["🔊 Read aloud · follow-ups"])
-  classDef a fill:#fff4e5,stroke:#e08a00,stroke-width:2px,color:#5c3500
-  classDef b fill:#eefbf3,stroke:#1f9d55,stroke-width:2px,color:#0a3d1f
-  classDef c fill:#f3ecff,stroke:#7c4dff,stroke-width:2px,color:#2c1a66
+  classDef a fill:#fff3d6,stroke:#ff9933,stroke-width:2px,color:#6b3a00
+  classDef b fill:#dff3f1,stroke:#0b6e6e,stroke-width:2px,color:#06403f
+  classDef c fill:#fde3ee,stroke:#c2185b,stroke-width:2px,color:#6b0b32
+  linkStyle default stroke:#ffb703,stroke-width:2px
   class Q,R a
   class C,K b
   class L,A c
@@ -36,7 +35,7 @@ flowchart LR
 
 URLs and helplines come only from the curated catalog, so the model cannot invent a link. With no API key the app still answers from the catalog.
 
-## Features
+## 🪷 Features
 
 | | |
 |---|---|
@@ -55,7 +54,17 @@ URLs and helplines come only from the curated catalog, so the model cannot inven
 | **Privacy by design** | Profile, chats and tracker live in `localStorage`. The API is stateless and has no database. |
 | **Premium 3D interface** | Three.js landing page: shader-based dot-matrix Earth with India in the tricolour, travelling data arcs between 14 cities, Fresnel atmosphere, bloom post-processing and scroll-choreographed camera. Dark glass design system, cursor spotlights, scroll reveals; auto-degrades on low-end phones and honours reduced motion. Installable PWA. |
 
-## Quick start
+## 🪟 A look at the live landing page
+
+<div align="center">
+<table>
+<tr><td bgcolor="#fff3d6" align="center"><sub>🟠 🟡 🟢 &nbsp; <b>saarthi-rouge.vercel.app</b></sub></td></tr>
+<tr><td bgcolor="#fffaf0" align="center"><img src="docs/globe.gif" alt="The live landing page: a WebGL dot-matrix globe with India in the tricolour (real capture, sped up)" width="640"></td></tr>
+</table>
+<sub>Real capture of the live landing page, sped up.</sub>
+</div>
+
+## 🚀 Quick start
 
 ```bash
 npm install
@@ -66,7 +75,7 @@ npm run dev                           # UI on http://localhost:5173 (proxies /ap
 
 Production locally: `npm run build && npm start` serves the UI and API on port 3001.
 
-## AI providers
+## 🤖 AI providers
 
 Set **any one** key. Several keys form a failover chain, tried in this order (override with `LLM_PROVIDERS=nvidia,groq`).
 
@@ -82,7 +91,7 @@ Set **any one** key. Several keys form a failover chain, tried in this order (ov
 
 Document reading needs a vision-capable model (`<PROVIDER>_VISION_MODEL`). PDFs with a text layer work with any model.
 
-## Deploy
+## ☁️ Deploy
 
 **Vercel** (UI on the CDN, API as one serverless function):
 
@@ -98,7 +107,7 @@ vercel --prod                            # redeploy so the key takes effect
 docker build -t saarthi . && docker run -p 3001:3001 -e GROQ_API_KEY=... saarthi
 ```
 
-## API
+## 🔌 API
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -111,7 +120,7 @@ docker build -t saarthi . && docker run -p 3001:3001 -e GROQ_API_KEY=... saarthi
 | POST | `/api/document/analyze` | multipart `file` (PDF/JPG/PNG/WEBP, ≤ 4 MB) → extracted fields, issues, expiry |
 | GET | `/api/services` | Categories + all services with steps and office links |
 
-## Project layout
+## 🗂️ Project layout
 
 ```
 api/index.js              Vercel entry (wraps the Express app)
@@ -126,12 +135,12 @@ src/styles.css            Design system (single stylesheet)
 src/                      React 19 + Vite frontend
 ```
 
-## Quality
+## ✅ Quality
 
 - `npm test` runs the API tests: classifier, scheme rules, Aadhaar masking, JSON repair, provider failover against a fake server, validation and endpoints.
 - `npm run lint` runs oxlint.
 - Security: Helmet CSP, rate limits (general and uploads), input size limits, in-memory uploads only, no secrets in the client.
 
-## Disclaimer
+## 📜 Disclaimer
 
 SAARTHI is an independent assistant and is not affiliated with the Government of India. Answers and scheme matches are guidance; always confirm on the official portal. Catalog last reviewed: October 2026.
