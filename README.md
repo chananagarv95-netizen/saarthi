@@ -14,6 +14,16 @@
 
 <p align="center">Ask in text or voice, check documents, find schemes you qualify for, and track deadlines.<br><sub>Independent project, not affiliated with the Government of India.</sub></p>
 
+> [!NOTE]
+> **At a glance**
+>
+> | | |
+> |---|---|
+> | **What it is** | A web assistant that explains how to get Indian government services done, step by step, with verified official links. |
+> | **Who it is for** | Anyone in India who wants help with documents, schemes, letters or renewals in their own language. |
+> | **To try it** | Just [open the app](https://saarthi-rouge.vercel.app). Your profile, chats and tracker stay in your browser's `localStorage`. |
+> | **To run it yourself** | Node.js and `npm`. An AI key is optional: with none, the app still answers from its verified catalog. See [Quick start](#-quick-start). |
+
 ## 🌼 How an answer is built
 
 ```mermaid
@@ -33,7 +43,8 @@ flowchart LR
   class L,A c
 ```
 
-URLs and helplines come only from the curated catalog, so the model cannot invent a link. With no API key the app still answers from the catalog.
+> [!IMPORTANT]
+> URLs and helplines come only from the curated catalog, so the model cannot invent a link. With no API key the app still answers from the catalog.
 
 ## 🪷 Features
 
@@ -66,18 +77,39 @@ URLs and helplines come only from the curated catalog, so the model cannot inven
 
 ## 🚀 Quick start
 
+Run these in a terminal inside the project folder. Steps 3 and 4 each keep running, so use two terminal windows.
+
+**Step 1 · Install the packages**
 ```bash
 npm install
-cp server/.env.example server/.env   # add at least one key (or none, for offline mode)
-npm run api                           # API on http://localhost:3001
-npm run dev                           # UI on http://localhost:5173 (proxies /api)
 ```
 
-Production locally: `npm run build && npm start` serves the UI and API on port 3001.
+**Step 2 · Create your settings file**
+
+Add at least one AI key to it (or none, for offline mode).
+```bash
+cp server/.env.example server/.env
+```
+
+**Step 3 · Start the API** (the back end), on http://localhost:3001
+```bash
+npm run api
+```
+
+**Step 4 · Start the UI** (the web page), on http://localhost:5173, which proxies (forwards) `/api` to the API
+```bash
+npm run dev
+```
+
+Check it worked: open http://localhost:5173 and the landing page loads.
+
+> [!TIP]
+> Production locally: `npm run build && npm start` serves the UI and API on port 3001.
 
 ## 🤖 AI providers
 
-Set **any one** key. Several keys form a failover chain, tried in this order (override with `LLM_PROVIDERS=nvidia,groq`).
+> [!TIP]
+> Set **any one** key. Several keys form a failover chain (if one provider fails, the next is tried), in the order below. Override the order with `LLM_PROVIDERS=nvidia,groq`.
 
 | Provider | Env var | Default model (override with `<PROVIDER>_MODEL`) |
 |---|---|---|
@@ -89,23 +121,33 @@ Set **any one** key. Several keys form a failover chain, tried in this order (ov
 | Ollama (local) | `OLLAMA_BASE_URL` | `llama3.2` |
 | Anything OpenAI-compatible | `LLM_BASE_URL` + `LLM_API_KEY` + `LLM_MODEL` | — |
 
-Document reading needs a vision-capable model (`<PROVIDER>_VISION_MODEL`). PDFs with a text layer work with any model.
+> [!NOTE]
+> Document reading needs a vision-capable model (`<PROVIDER>_VISION_MODEL`). PDFs with a text layer work with any model.
 
 ## ☁️ Deploy
 
-**Vercel** (UI on the CDN, API as one serverless function):
+<details open>
+<summary><b>Option 1 · Vercel</b> (UI on the CDN, API as one serverless function)</summary>
 
+First deploy, then add a key (or use `NVIDIA_API_KEY`, `GEMINI_API_KEY`…), then redeploy so the key takes effect.
 ```bash
 vercel --prod
-vercel env add GROQ_API_KEY production   # or NVIDIA_API_KEY, GEMINI_API_KEY…
-vercel --prod                            # redeploy so the key takes effect
+vercel env add GROQ_API_KEY production
+vercel --prod
 ```
 
-**Docker** (Render, Railway, Fly, any VPS):
+</details>
 
+<details open>
+<summary><b>Option 2 · Docker</b> (Render, Railway, Fly, any VPS)</summary>
+
+Builds the image, then runs it on port 3001.
 ```bash
-docker build -t saarthi . && docker run -p 3001:3001 -e GROQ_API_KEY=... saarthi
+docker build -t saarthi .
+docker run -p 3001:3001 -e GROQ_API_KEY=... saarthi
 ```
+
+</details>
 
 ## 🔌 API
 
@@ -122,18 +164,23 @@ docker build -t saarthi . && docker run -p 3001:3001 -e GROQ_API_KEY=... saarthi
 
 ## 🗂️ Project layout
 
-```
-api/index.js              Vercel entry (wraps the Express app)
-server/index.js           Express app: security, validation, routes, static hosting
-server/services/llm.js    Provider-agnostic OpenAI-compatible client with failover
-server/services/catalog.js Verified services, helplines, scheme rules, offline classifier
-server/services/assistant.js Chat / workflow / document logic (AI + offline fallback)
-server/services/drafts.js  Letter & RTI templates (+ optional AI polish)
-server/test/              node:test suite (npm test)
-src/components/Scene3D.jsx WebGL globe (shaders, bloom, scroll choreography)
-src/styles.css            Design system (single stylesheet)
-src/                      React 19 + Vite frontend
-```
+<details>
+<summary>File-by-file guide (click to open)</summary>
+
+| Path | What it is |
+|---|---|
+| `api/index.js` | Vercel entry (wraps the Express app) |
+| `server/index.js` | Express app: security, validation, routes, static hosting |
+| `server/services/llm.js` | Provider-agnostic OpenAI-compatible client with failover |
+| `server/services/catalog.js` | Verified services, helplines, scheme rules, offline classifier |
+| `server/services/assistant.js` | Chat / workflow / document logic (AI + offline fallback) |
+| `server/services/drafts.js` | Letter & RTI templates (+ optional AI polish) |
+| `server/test/` | `node:test` suite (`npm test`) |
+| `src/components/Scene3D.jsx` | WebGL globe (shaders, bloom, scroll choreography) |
+| `src/styles.css` | Design system (single stylesheet) |
+| `src/` | React 19 + Vite frontend |
+
+</details>
 
 ## ✅ Quality
 
@@ -143,4 +190,5 @@ src/                      React 19 + Vite frontend
 
 ## 📜 Disclaimer
 
-SAARTHI is an independent assistant and is not affiliated with the Government of India. Answers and scheme matches are guidance; always confirm on the official portal. Catalog last reviewed: October 2026.
+> [!WARNING]
+> SAARTHI is an independent assistant and is not affiliated with the Government of India. Answers and scheme matches are guidance; always confirm on the official portal. Catalog last reviewed: October 2026.
